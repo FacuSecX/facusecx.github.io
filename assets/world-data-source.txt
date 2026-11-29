@@ -1,2 +1,0 @@
-Natural Earth - Country land geometries
-https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson

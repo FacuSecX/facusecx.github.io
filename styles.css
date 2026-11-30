@@ -1391,3 +1391,65 @@ html[data-theme="dark"]{
 }
 
 /* FACUSECX-TERMINAL-POSITION-END */
+/* FACUSECX-PLANETARIUM-START */
+.planetarium-card .planetarium-art{
+  padding:24px 20px 32px;
+}
+.planetarium-illustration{
+  display:block;
+  width:100%;
+  max-width:440px;
+  height:auto;
+}
+.planetarium-halo{
+  fill:var(--accent);
+  opacity:.045;
+}
+.planetarium-star{
+  fill:var(--accent);
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:planetariumTwinkle 3.8s ease-in-out infinite;
+}
+.planetarium-stars>:nth-child(2n) .planetarium-star,
+.planetarium-stars>circle:nth-child(2n){animation-delay:-1.7s}
+.planetarium-stars>:nth-child(3n) .planetarium-star,
+.planetarium-stars>circle:nth-child(3n){animation-delay:-2.6s}
+.planetarium-planet{animation:planetariumFloat 8s ease-in-out infinite}
+.planetarium-ring-back,
+.planetarium-ring-front,
+.planetarium-ring-detail,
+.planetarium-outline{fill:none;stroke-linecap:round}
+.planetarium-ring-back{stroke:var(--accent);stroke-width:7;opacity:.38}
+.planetarium-ring-front{stroke:#c5a4ee;stroke-width:8;opacity:.9}
+.planetarium-ring-detail{stroke:#a17ad0;stroke-width:2;opacity:.85}
+.planetarium-outline{stroke:#c8a6ff;stroke-width:1;opacity:.55}
+.planetarium-bands{fill:none;stroke:#eadbff;stroke-width:8;opacity:.16}
+.planetarium-moon-orbit{
+  transform-origin:220px 146px;
+  animation:planetariumOrbit 26s linear infinite;
+}
+.planetarium-moon{fill:var(--accent);opacity:.7}
+.planetarium-card .showcase-caption{margin-top:0}
+.planetarium-actions{display:flex;flex-wrap:wrap;gap:12px}
+.planetarium-actions .button{gap:9px;max-width:100%}
+.planetarium-actions svg{width:19px;height:19px;flex:0 0 19px}
+#proyectos.repeat-motion-ready .planetarium-card:not(.repeat-motion-visible) .planetarium-illustration *{
+  animation-play-state:paused;
+}
+@keyframes planetariumTwinkle{
+  0%,100%{opacity:.35;transform:scale(.82)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+@keyframes planetariumFloat{
+  0%,100%{transform:translateY(3px)}
+  50%{transform:translateY(-5px)}
+}
+@keyframes planetariumOrbit{to{transform:rotate(360deg)}}
+@media(max-width:480px){
+  .planetarium-actions .button{width:100%;padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .planetarium-card .planetarium-illustration *{animation:none!important}
+}
+/* FACUSECX-PLANETARIUM-END */
